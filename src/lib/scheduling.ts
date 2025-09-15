@@ -1,5 +1,5 @@
 import { prisma } from './prisma';
-import { SessionStatus } from '@prisma/client';
+import { SessionStatus } from './types';
 import { addMinutes, isWithinInterval, parseISO } from 'date-fns';
 
 export interface AvailableSlot {
@@ -59,7 +59,7 @@ export class SchedulingService {
     for (let day = 0; day < daysToCheck; day++) {
       const currentDate = new Date(startDate);
       currentDate.setDate(currentDate.getDate() + day);
-      const dayName = currentDate.toLocaleLowerCase().substring(0, 3); // mon, tue, etc.
+      const dayName = currentDate.toISOString().toLocaleLowerCase().substring(0, 3); // mon, tue, etc.
 
       // Check each therapist
       for (const therapist of therapists) {
@@ -77,7 +77,7 @@ export class SchedulingService {
           const slotEnd = addMinutes(slotStart, duration);
 
           // Check if this slot conflicts with existing sessions
-          const hasConflict = existingSessions.some(session => {
+          const hasConflict = existingSessions.some((session:any) => {
             const sessionStart = new Date(session.scheduledAt);
             const sessionEnd = addMinutes(sessionStart, session.duration);
             
@@ -93,8 +93,8 @@ export class SchedulingService {
 
           if (!hasConflict) {
             // Find an available room for this slot
-            const availableRoom = rooms.find(room => {
-              return !existingSessions.some(session => {
+            const availableRoom = rooms.find((room:any) => {
+              return !existingSessions.some((session:any) => {
                 if (session.roomId !== room.id) return false;
                 
                 const sessionStart = new Date(session.scheduledAt);
@@ -173,11 +173,11 @@ export class SchedulingService {
     });
 
     // Score therapists based on patient history and specialization
-    const therapistScores = specializedTherapists.map(therapist => {
+    const therapistScores = specializedTherapists.map((therapist:any) => {
       let score = 0;
       
       // Bonus for previous successful treatments
-      const previousSessions = patientHistory.filter(session => 
+      const previousSessions = patientHistory.filter((session:any) => 
         session.therapistId === therapist.id
       );
       score += previousSessions.length * 10;
@@ -193,9 +193,9 @@ export class SchedulingService {
 
     // Get top 3 therapists
     const topTherapists = therapistScores
-      .sort((a, b) => b.score - a.score)
+      .sort((a:any, b:any) => b.score - a.score)
       .slice(0, 3)
-      .map(item => item.therapist.id);
+      .map((item:any) => item.therapist.id);
 
     // Find available slots with preferred therapists
     const constraints: SchedulingConstraints = {
