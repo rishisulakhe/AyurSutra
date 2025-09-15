@@ -13,9 +13,287 @@ datasource db {
   provider = "postgresql"
   url      = env("DATABASE_URL")
 }
+
 model User {
-  id        Int      @id @default(autoincrement())
+  id        String   @id @default(cuid())
   email     String   @unique
-  name      String?
+  phone     String?
+  name      String
+  avatar    String?
+  role      Role     @default(PATIENT)
+  isActive  Boolean  @default(true)
   createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  patient    Patient?
+  therapist  Therapist?
+  notifications Notification[]
+
+  @@map("users")
+}
+
+model Patient {
+  id          String   @id @default(cuid())
+  userId      String   @unique
+  dateOfBirth DateTime
+  gender      Gender
+  address     String?
+  emergencyContact String?
+  medicalHistory Json?
+  allergies   String?
+  currentMedications String?
+  
+  // Ayurvedic Assessment
+  doshaType   DoshaType?
+  constitution Json? // Prakriti analysis
+  currentState Json? // Vikriti analysis
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  user         User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions     TherapySession[]
+  assessments  DoshaAssessment[]
+  treatments   Treatment[]
+  vitals       PatientVital[]
+
+  @@map("patients")
+}
+
+model Therapist {
+  id            String   @id @default(cuid())
+  userId        String   @unique
+  licenseNumber String   @unique
+  specializations String[]
+  experience    Int // years of experience
+  rating        Float?   @default(0)
+  bio           String?
+  availability  Json? // Weekly availability schedule
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  user         User @relation(fields: [userId], references: [id], onDelete: Cascade)
+  sessions     TherapySession[]
+  treatments   Treatment[]
+  reviews      TherapistReview[]
+
+  @@map("therapists")
+}
+
+model Room {
+  id          String   @id @default(cuid())
+  name        String
+  type        RoomType
+  capacity    Int      @default(1)
+  equipment   String[]
+  isActive    Boolean  @default(true)
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  sessions TherapySession[]
+
+  @@map("rooms")
+}
+
+model TherapySession {
+  id          String        @id @default(cuid())
+  patientId   String
+  therapistId String
+  roomId      String?
+  treatmentId String?
+  
+  scheduledAt DateTime
+  duration    Int // minutes
+  status      SessionStatus @default(SCHEDULED)
+  notes       String?
+  
+  // Pre and Post care
+  preInstructions  String?
+  postInstructions String?
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  patient   Patient   @relation(fields: [patientId], references: [id])
+  therapist Therapist @relation(fields: [therapistId], references: [id])
+  room      Room?     @relation(fields: [roomId], references: [id])
+  treatment Treatment? @relation(fields: [treatmentId], references: [id])
+  
+  @@map("therapy_sessions")
+}
+
+model Treatment {
+  id          String      @id @default(cuid())
+  name        String
+  type        TreatmentType
+  description String?
+  duration    Int // minutes
+  price       Float
+  
+  // Treatment specific data
+  preparationTime Int @default(15) // minutes
+  recoveryTime    Int @default(30) // minutes
+  
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  // Relationships
+  sessions    TherapySession[]
+  patients    Patient[]
+  therapists  Therapist[]
+
+  @@map("treatments")
+}
+
+model DoshaAssessment {
+  id        String   @id @default(cuid())
+  patientId String
+  
+  // Assessment scores
+  vataScore    Int
+  pittaScore   Int
+  kaphaScore   Int
+  
+  // Lifestyle factors
+  stressLevel     Int // 1-10 scale
+  sleepQuality    Int // 1-10 scale
+  digestiveHealth Int // 1-10 scale
+  energyLevel     Int // 1-10 scale
+  
+  assessmentDate DateTime @default(now())
+  notes          String?
+  
+  createdAt DateTime @default(now())
+
+  // Relationships
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@map("dosha_assessments")
+}
+
+model PatientVital {
+  id        String   @id @default(cuid())
+  patientId String
+  
+  weight       Float?
+  height       Float?
+  bloodPressure String? // "120/80"
+  heartRate    Int?
+  temperature  Float?
+  
+  recordedAt DateTime @default(now())
+  recordedBy String? // therapist who recorded
+  
+  // Relationships
+  patient Patient @relation(fields: [patientId], references: [id])
+
+  @@map("patient_vitals")
+}
+
+model Notification {
+  id       String           @id @default(cuid())
+  userId   String
+  type     NotificationType
+  title    String
+  message  String
+  data     Json? // Additional data for the notification
+  
+  isRead   Boolean @default(false)
+  readAt   DateTime?
+  
+  scheduledFor DateTime? // For scheduled notifications
+  sentAt       DateTime?
+  
+  createdAt DateTime @default(now())
+
+  // Relationships
+  user User @relation(fields: [userId], references: [id])
+
+  @@map("notifications")
+}
+
+model TherapistReview {
+  id          String @id @default(cuid())
+  therapistId String
+  patientId   String
+  
+  rating      Int // 1-5 stars
+  comment     String?
+  
+  createdAt DateTime @default(now())
+
+  // Relationships
+  therapist Therapist @relation(fields: [therapistId], references: [id])
+
+  @@map("therapist_reviews")
+}
+
+// Enums
+enum Role {
+  ADMIN
+  THERAPIST
+  PATIENT
+  RECEPTIONIST
+}
+
+enum Gender {
+  MALE
+  FEMALE
+  OTHER
+}
+
+enum DoshaType {
+  VATA
+  PITTA
+  KAPHA
+  VATA_PITTA
+  PITTA_KAPHA
+  VATA_KAPHA
+  TRIDOSHIC
+}
+
+enum SessionStatus {
+  SCHEDULED
+  IN_PROGRESS
+  COMPLETED
+  CANCELLED
+  NO_SHOW
+  RESCHEDULED
+}
+
+enum RoomType {
+  MASSAGE
+  STEAM
+  CONSULTATION
+  PANCHAKARMA
+  YOGA
+  MEDITATION
+}
+
+enum TreatmentType {
+  PANCHAKARMA
+  ABHYANGA
+  SHIRODHARA
+  UDVARTANA
+  KIZHI
+  CONSULTATION
+  YOGA_THERAPY
+  MEDITATION
+}
+
+enum NotificationType {
+  APPOINTMENT_REMINDER
+  PRE_TREATMENT
+  POST_TREATMENT
+  MEDICATION_REMINDER
+  FOLLOW_UP
+  GENERAL
+  EMERGENCY
 }
