@@ -9,7 +9,7 @@ import {
   ClockIcon,
   BellIcon
 } from '@heroicons/react/24/outline';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/context/AuthContext';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
 import StatsCard from '@/components/Dashboard/StatsCard';
@@ -221,7 +221,7 @@ export default function DashboardPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ delay: 0.1 * (index + 1) }}
           >
-            <StatsCard {...stat} />
+            
           </motion.div>
         ))}
       </motion.div>

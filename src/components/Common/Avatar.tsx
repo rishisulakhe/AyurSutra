@@ -127,58 +127,8 @@ export default function Avatar({
   };
 
   return (
-    <motion.div
-      className={avatarVariants({ size, shape, variant, className })}
-      onHoverStart={() => setIsHovered(true)}
-      onHoverEnd={() => setIsHovered(false)}
-      whileHover={{ scale: editable ? 1.05 : 1.02 }}
-      transition={{ type: 'spring', stiffness: 400, damping: 25 }}
-      {...props}
-    >
-      {loading ? (
-        <div className="animate-pulse bg-gray-300 w-full h-full" />
-      ) : imageSrc && !imageError ? (
-        <img
-          src={imageSrc}
-          alt={alt || name || 'Avatar'}
-          className="w-full h-full object-cover"
-          onError={handleImageError}
-        />
-      ) : name ? (
-        <span className="select-none">{getInitials(name)}</span>
-      ) : icon ? (
-        icon
-      ) : (
-        <UserIcon className="w-1/2 h-1/2" />
-      )}
-
-      {/* Edit Overlay */}
-      {editable && (
-        <>
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: isHovered ? 1 : 0 }}
-            className="absolute inset-0 bg-black bg-opacity-50 flex items-center justify-center"
-          >
-            <CameraIcon className="w-1/3 h-1/3 text-white" />
-          </motion.div>
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleFileChange}
-            className="absolute inset-0 w-full h-full opacity-0 cursor-pointer"
-          />
-        </>
-      )}
-
-      {/* Status Indicator */}
-      {(online !== undefined || status) && (
-        <div
-          className={`absolute bottom-0 right-0 ${statusIndicatorSize[size || 'md']} ${getStatusColor(
-            status || (online ? 'online' : 'offline')
-          )} border-2 border-white rounded-full`}
-        />
-      )}
+    <motion.div>
+      
     </motion.div>
   );
 }

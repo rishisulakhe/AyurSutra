@@ -20,7 +20,6 @@ import {
 } from 'recharts';
 import {
   ChartBarIcon,
-  TrendingUpIcon,
   CalendarIcon,
   CurrencyDollarIcon,
 } from '@heroicons/react/24/outline';
@@ -47,7 +46,7 @@ const COLORS = ['#6366f1', '#8b5cf6', '#ec4899', '#f59e0b', '#10b981', '#ef4444'
 const chartTabs = [
   { id: 'sessions', name: 'Sessions', icon: ChartBarIcon },
   { id: 'revenue', name: 'Revenue', icon: CurrencyDollarIcon },
-  { id: 'status', name: 'Status', icon: TrendingUpIcon },
+  { id: 'status', name: 'Status', },
   { id: 'treatments', name: 'Treatments', icon: CalendarIcon },
 ];
 
@@ -122,7 +121,7 @@ export default function AnalyticsChart({ data }: AnalyticsChartProps) {
                 cx="50%"
                 cy="50%"
                 labelLine={false}
-                label={({ name, percent }) => `${name}: ${(percent * 100).toFixed(0)}%`}
+      
                 outerRadius={80}
                 fill="#8884d8"
                 dataKey="count"
@@ -190,7 +189,7 @@ export default function AnalyticsChart({ data }: AnalyticsChartProps) {
             whileHover={{ scale: 1.02 }}
             whileTap={{ scale: 0.98 }}
           >
-            <tab.icon className="w-4 h-4" />
+        
             <span>{tab.name}</span>
           </motion.button>
         ))}

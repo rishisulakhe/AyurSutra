@@ -10,7 +10,8 @@ import {
   ViewColumnsIcon,
   Squares2X2Icon,
 } from '@heroicons/react/24/outline';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth}
+  from '@/context/AuthContext';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
 import Link from 'next/link';

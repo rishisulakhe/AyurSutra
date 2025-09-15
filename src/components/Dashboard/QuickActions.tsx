@@ -11,8 +11,7 @@ import {
   ChartBarIcon,
   BellIcon,
 } from '@heroicons/react/24/outline';
-import { useAuth } from '@/contexts/AuthContext';
-
+import { useAuth } from '@/context/AuthContext';
 interface QuickAction {
   title: string;
   description: string;

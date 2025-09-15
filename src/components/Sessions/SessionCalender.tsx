@@ -13,7 +13,7 @@ import {
   PlusIcon,
   FunnelIcon,
 } from '@heroicons/react/24/outline';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/context/AuthContext';
 import { useRoleCheck } from '../Auth/RoleGuard';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
@@ -346,7 +346,7 @@ export default function SessionCalendar() {
           endAccessor="end"
           views={['month', 'week', 'day']}
           view={view}
-          onView={setView}
+         
           date={date}
           onNavigate={setDate}
           onSelectEvent={handleSelectEvent}

@@ -2,12 +2,10 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
-import { HeroIcon } from '@heroicons/react/24/outline';
 
 interface StatsCardProps {
   title: string;
   value: number;
-  icon: HeroIcon;
   color: 'blue' | 'green' | 'purple' | 'indigo' | 'yellow' | 'red';
   trend?: string;
 }
@@ -51,7 +49,7 @@ const colorClasses = {
   },
 };
 
-export default function StatsCard({ title, value, icon: Icon, color, trend }: StatsCardProps) {
+export default function StatsCard({ title, value, color, trend }: StatsCardProps) {
   const colors = colorClasses[color];
 
   return (
@@ -91,7 +89,7 @@ export default function StatsCard({ title, value, icon: Icon, color, trend }: St
             whileHover={{ rotate: 5, scale: 1.1 }}
             className={`flex-shrink-0 w-16 h-16 ${colors.light} rounded-xl flex items-center justify-center ml-4`}
           >
-            <Icon className={`w-8 h-8 ${colors.text}`} />
+        
           </motion.div>
         </div>
       </div>

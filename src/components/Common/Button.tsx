@@ -70,7 +70,7 @@ export default function Button({
     : {};
 
   return (
-    <MotionButton
+    <button
       className={buttonVariants({ variant, size, fullWidth, className })}
       disabled={isDisabled}
       {...motionProps}
@@ -93,7 +93,7 @@ export default function Button({
       {!loading && rightIcon && (
         <span className="ml-2">{rightIcon}</span>
       )}
-    </MotionButton>
+    </button>
   );
 }
 
@@ -137,7 +137,7 @@ export const IconButton = ({
 
   return (
     <Button
-      className={`${sizeClasses[size]} aspect-square`}
+      className={`${sizeClasses[size!]} aspect-square`}
       size={size}
       {...props}
     >

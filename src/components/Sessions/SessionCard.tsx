@@ -16,7 +16,7 @@ import {
   ChatBubbleLeftIcon,
 } from '@heroicons/react/24/outline';
 import { format } from 'date-fns';
-import { useAuth } from '@/contexts/AuthContext';
+import { useAuth } from '@/context/AuthContext';
 import { useRoleCheck } from '../Auth/RoleGuard';
 import axios from 'axios';
 import { toast } from 'react-hot-toast';
