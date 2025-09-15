@@ -1,4 +1,5 @@
-import { PrismaClient, Role, Gender, DoshaType, TreatmentType, RoomType } from '@prisma/client';
+import { PrismaClient} from '@prisma/client';
+import {  Role, Gender, DoshaType, TreatmentType, RoomType  } from '@/lib/types';
 import bcrypt from 'bcryptjs';
 
 const prisma = new PrismaClient();
