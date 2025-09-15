@@ -3,9 +3,18 @@ import twilio from 'twilio';
 import { prisma } from './prisma';
 import { NotificationType } from './types';
 
+export type NotificationTyp =
+  | 'APPOINTMENT_CONFIRMATION'
+  | 'APPOINTMENT_REMINDER'
+  | 'SESSION_CANCELLED'
+  | 'SESSION_RESCHEDULED'
+  | 'GENERAL'
+  | 'POST_TREATMENT'
+  | 'PRE_TREATMENT'
+
 interface NotificationData {
   userId: string;
-  type: NotificationType;
+  type: NotificationTyp;
   title: string;
   message: string;
   data?: any;

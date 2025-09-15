@@ -1,7 +1,7 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { prisma } from '@/lib/prisma';
 import { authenticate } from '@/lib/auth';
-import { DoshaType } from '@/lib/types';
+// import { DoshaType } from '@/lib/types'; // Removed to avoid conflict with local declaration
 // Import from custom types as fallback if Prisma client not generated
 let Gender: any, DoshaType: any;
 try {
@@ -87,7 +87,7 @@ export async function GET(request: NextRequest) {
     }
 
     if (doshaType) {
-      whereClause.doshaType = doshaType as DoshaType;
+      whereClause.doshaType = doshaType ;
     }
 
     const [patients, total] = await Promise.all([
@@ -192,13 +192,13 @@ export async function POST(request: NextRequest) {
         data: {
           userId: newUser.id,
           dateOfBirth: new Date(dateOfBirth),
-          gender: gender as Gender,
+          gender: gender,
           address,
           emergencyContact,
           medicalHistory,
           allergies,
           currentMedications,
-          doshaType: doshaType as DoshaType,
+          doshaType: doshaType,
           constitution,
           currentState,
         },
